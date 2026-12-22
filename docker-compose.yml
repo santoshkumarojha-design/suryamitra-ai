@@ -1,0 +1,26 @@
+# Uses the MySQL server already installed on this computer. It does not start a database.
+services:
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DB_HOST: host.docker.internal
+      UPLOAD_DIR: /data/uploads
+      FRONTEND_URL: http://localhost:8080
+      CORS_ORIGINS: http://localhost:8080
+      FORWARDED_ALLOW_IPS: "*" # safe here: only the web container can reach this service
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["uploads:/data/uploads"]
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [api]
+    restart: unless-stopped
+  # Only for photo-to-3D jobs: docker compose --profile reconstruction up redis
+  redis:
+    image: redis:7-alpine
+    profiles: [reconstruction]
+    ports: ["127.0.0.1:6379:6379"]
+volumes:
+  uploads:

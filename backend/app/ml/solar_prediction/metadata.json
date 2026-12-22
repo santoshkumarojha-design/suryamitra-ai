@@ -1,0 +1,402 @@
+{
+  "name": "SuryaMitra solar generation model",
+  "model_path": "model.cbm",
+  "artifact_format": "catboost",
+  "model_type": "CatBoostRegressor",
+  "version": "1.0.0+739851c6",
+  "sha256": "739851c6fb7749879fe2199c8d895d12f2a964c9ad68c26e49b995dcdcabdc79",
+  "demo": false,
+  "target": "tot_sol_gen_units_kwh",
+  "output": {
+    "type": "number",
+    "unit": "kWh"
+  },
+  "feature_order": [
+    "circle",
+    "division",
+    "volt_lvl",
+    "sub_division",
+    "section",
+    "ucrate_cat",
+    "new_kva_kw_load_md",
+    "phase_supply_type",
+    "bill_load",
+    "sanc_load",
+    "sol_inst_pack",
+    "mru",
+    "portion",
+    "tot_imp_units_kwh",
+    "tot_imp_units_kvh",
+    "tot_exp_units_kwh",
+    "tot_exp_units_kvh",
+    "posting_year",
+    "posting_month",
+    "posting_day",
+    "posting_dayofyear",
+    "posting_dayofweek",
+    "net_meter_age_days",
+    "gen_meter_age_days",
+    "net_meter_date_missing",
+    "gen_meter_date_missing",
+    "posting_date_missing",
+    "import_export_balance",
+    "import_export_kvah_balance"
+  ],
+  "categorical_features": [
+    "circle",
+    "division",
+    "sub_division",
+    "section",
+    "ucrate_cat",
+    "phase_supply_type",
+    "mru",
+    "portion"
+  ],
+  "nullable_features": [
+    "bill_load",
+    "posting_year",
+    "posting_month",
+    "posting_day",
+    "posting_dayofweek",
+    "net_meter_age_days",
+    "gen_meter_age_days"
+  ],
+  "bounds": {
+    "posting_year": [
+      2000,
+      2100,
+      true
+    ],
+    "posting_month": [
+      1,
+      12,
+      true
+    ],
+    "posting_day": [
+      1,
+      31,
+      true
+    ],
+    "posting_dayofyear": [
+      1,
+      366,
+      true
+    ],
+    "posting_dayofweek": [
+      0,
+      6,
+      true
+    ],
+    "posting_date_missing": [
+      0,
+      1,
+      true
+    ],
+    "net_meter_date_missing": [
+      0,
+      1,
+      true
+    ],
+    "gen_meter_date_missing": [
+      0,
+      1,
+      true
+    ],
+    "volt_lvl": [
+      0,
+      null,
+      false
+    ],
+    "new_kva_kw_load_md": [
+      0,
+      null,
+      false
+    ],
+    "bill_load": [
+      0,
+      null,
+      false
+    ],
+    "sanc_load": [
+      0,
+      null,
+      false
+    ],
+    "sol_inst_pack": [
+      0,
+      null,
+      false
+    ],
+    "tot_imp_units_kwh": [
+      0,
+      null,
+      false
+    ],
+    "tot_imp_units_kvh": [
+      0,
+      null,
+      false
+    ],
+    "tot_exp_units_kwh": [
+      0,
+      null,
+      false
+    ],
+    "tot_exp_units_kvh": [
+      0,
+      null,
+      false
+    ]
+  },
+  "fields": [
+    {
+      "name": "circle",
+      "label": "Circle",
+      "group": "Connection",
+      "help": "DISCOM circle, spelled as in the billing data.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "division",
+      "label": "Division",
+      "group": "Connection",
+      "help": "DISCOM division, spelled as in the billing data.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "volt_lvl",
+      "label": "Voltage level",
+      "group": "Load and system",
+      "help": "As recorded in the billing data.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "sub_division",
+      "label": "Sub-division",
+      "group": "Connection",
+      "help": "Spelled as in the billing data.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "section",
+      "label": "Section",
+      "group": "Connection",
+      "help": "Spelled as in the billing data.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "ucrate_cat",
+      "label": "Rate category",
+      "group": "Connection",
+      "help": "Tariff category code from the bill.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "new_kva_kw_load_md",
+      "label": "Load / maximum demand",
+      "group": "Load and system",
+      "help": "kVA or kW, as recorded.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "phase_supply_type",
+      "label": "Phase supply type",
+      "group": "Connection",
+      "help": "As recorded in the billing data.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "bill_load",
+      "label": "Billed load",
+      "group": "Load and system",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "sanc_load",
+      "label": "Sanctioned load",
+      "group": "Load and system",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "sol_inst_pack",
+      "label": "Installed solar capacity",
+      "group": "Load and system",
+      "help": "As recorded in the billing data.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "mru",
+      "label": "MRU",
+      "group": "Connection",
+      "help": "Meter reading unit code.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "portion",
+      "label": "Portion",
+      "group": "Connection",
+      "help": "Billing portion code.",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "tot_imp_units_kwh",
+      "label": "Imported energy (kWh)",
+      "group": "Meter readings",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "tot_imp_units_kvh",
+      "label": "Imported energy (kVAh)",
+      "group": "Meter readings",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "tot_exp_units_kwh",
+      "label": "Exported energy (kWh)",
+      "group": "Meter readings",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "tot_exp_units_kvh",
+      "label": "Exported energy (kVAh)",
+      "group": "Meter readings",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "posting_year",
+      "label": "Year",
+      "group": "Posting date",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "posting_month",
+      "label": "Month",
+      "group": "Posting date",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "posting_day",
+      "label": "Day",
+      "group": "Posting date",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "posting_dayofyear",
+      "label": "Day of year",
+      "group": "Posting date",
+      "help": "",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "posting_dayofweek",
+      "label": "Day of week",
+      "group": "Posting date",
+      "help": "0 is Monday, 6 is Sunday (pandas convention, assumed).",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "net_meter_age_days",
+      "label": "Net meter age (days)",
+      "group": "Meter age",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "gen_meter_age_days",
+      "label": "Generation meter age (days)",
+      "group": "Meter age",
+      "help": "",
+      "type": "number",
+      "nullable": true
+    },
+    {
+      "name": "net_meter_date_missing",
+      "label": "Net meter date missing",
+      "group": "Meter age",
+      "help": "1 if the date was missing, otherwise 0.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "gen_meter_date_missing",
+      "label": "Generation meter date missing",
+      "group": "Meter age",
+      "help": "1 if the date was missing, otherwise 0.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "posting_date_missing",
+      "label": "Posting date missing",
+      "group": "Posting date",
+      "help": "1 if the date was missing, otherwise 0.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "import_export_balance",
+      "label": "Import/export balance (kWh)",
+      "group": "Meter readings",
+      "help": "Enter it as engineered for training. The formula was not supplied with the model.",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "import_export_kvah_balance",
+      "label": "Import/export balance (kVAh)",
+      "group": "Meter readings",
+      "help": "Enter it as engineered for training. The formula was not supplied with the model.",
+      "type": "number",
+      "nullable": false
+    }
+  ],
+  "preprocessing": {
+    "artifact": "feature_pipeline.pkl",
+    "status": "function_not_supplied",
+    "detail": "The pipeline refers to __main__.prepare_features, whose source code was not supplied. Raw billing rows cannot be processed, so features must be entered already engineered."
+  },
+  "parameters": {
+    "loss_function": "MAE",
+    "depth": 7,
+    "learning_rate": 0.025,
+    "iterations": 813,
+    "l2_leaf_reg": 7
+  },
+  "validation_metrics": {
+    "wape_pct": 18.107483,
+    "mae_kwh": 11.868744,
+    "note": "Historical validation figures supplied with the model. They do not guarantee the accuracy of a new prediction."
+  }
+}

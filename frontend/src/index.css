@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-leaf: #16845b;
+  --color-forest: #145a42;
+  --color-sun: #f59e0b;
+  --color-glow: #facc15;
+  --color-paper: #f8faf5;
+  --color-ink: #252b27;
+  --color-mint: #e8f5ec;
+  --color-apricot: #fff3dc;
+  --color-stone: #7b827d;
+  --color-muted: #5a625c; /* the brand grey, darkened until small text passes contrast */
+  --color-line: #dfe6de;
+  --color-rust: #b4532a;
+  --color-alert: #b42318;
+  --color-amber-ink: #8a5200;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', system-ui, sans-serif;
+  --font-figure: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --radius-panel: 1.25rem;
+  --shadow-lift: 0 1px 2px rgb(20 90 66 / 0.05), 0 12px 32px -16px rgb(20 90 66 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  input[type='range'] {
+    accent-color: var(--color-leaf);
+  }
+}
+
+@utility figure-num {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  word-spacing: 0.12em;
+}
+
+/* Lets a thumb scroll the page past the 3D view while a sideways drag still turns the house. */
+.touch-scroll canvas {
+  touch-action: pan-y !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+progress {
+  appearance: none;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-line);
+}
+progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+progress::-webkit-progress-value {
+  background: var(--color-leaf);
+}
+progress::-moz-progress-bar {
+  background: var(--color-leaf);
+}

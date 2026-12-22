@@ -1,0 +1,20 @@
+{
+  "name": "Usable roof area (demo)",
+  "model_path": "model.pkl",
+  "artifact_format": "joblib",
+  "model_type": "DemoRoofAreaEstimator",
+  "version": "0.1.0-demo",
+  "sha256": "4c7827eae7fb88d95b6a7b05e3b2e8b7fb8a6d7a376981302ef01d98cc482420",
+  "demo": true,
+  "output": {
+    "type": "number",
+    "unit": "m2"
+  },
+  "feature_order": [
+    "roof_area_m2",
+    "obstruction_fraction"
+  ],
+  "categorical_features": [],
+  "preprocessing": null,
+  "validation_metrics": null
+}

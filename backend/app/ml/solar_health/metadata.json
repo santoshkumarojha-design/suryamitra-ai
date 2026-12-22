@@ -1,0 +1,20 @@
+{
+  "name": "Generation shortfall (demo)",
+  "model_path": "model.pkl",
+  "artifact_format": "joblib",
+  "model_type": "DemoShortfallEstimator",
+  "version": "0.1.0-demo",
+  "sha256": "bf713c4946abbd6c913db1b795fff737e8f1ce5ce868b5d5246ece2cd814a093",
+  "demo": true,
+  "output": {
+    "type": "ratio",
+    "unit": null
+  },
+  "feature_order": [
+    "expected_kwh",
+    "actual_kwh"
+  ],
+  "categorical_features": [],
+  "preprocessing": null,
+  "validation_metrics": null
+}

@@ -1,0 +1,28 @@
+# Render Blueprint for the API. Creating it starts paid services (the disk needs a paid plan).
+services:
+  - type: web
+    name: suryamitra-api
+    runtime: docker
+    rootDir: backend
+    region: singapore
+    plan: 1c-2g
+    healthCheckPath: /api/health
+    preDeployCommand: alembic upgrade head
+    disk:
+      name: uploads
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - { key: ENVIRONMENT, value: production }
+      - { key: UPLOAD_DIR, value: /data/uploads }
+      - { key: FORWARDED_ALLOW_IPS, value: "*" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: DB_HOST, sync: false }
+      - { key: DB_PORT, value: "3306" }
+      - { key: DB_NAME, value: gov_project }
+      - { key: DB_USER, sync: false }
+      - { key: DB_PASSWORD, sync: false }
+      # The provider's CA file, added as a Secret File named db-ca.pem
+      - { key: DB_SSL_CA, value: /etc/secrets/db-ca.pem }
